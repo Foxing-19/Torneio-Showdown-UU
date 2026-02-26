@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Torneio Showdown</title>
+
+<style>
+body{
+    margin:0;
+    font-family:Arial, sans-serif;
+    background:radial-gradient(circle,#0f0f1a,#000);
+    color:white;
+    text-align:center;
+}
+
+/* TÍTULO PRINCIPAL */
+h1{
+    margin:30px 0;
+    font-size:45px;
+    text-shadow:0 0 20px #00ffff, 0 0 40px #00ffff;
+}
+
+/* TÍTULOS IMPORTANTES */
+.titulo-destaque{
+    font-size:28px;
+    margin:25px 0 15px 0;
+    color:#00ffff;
+    text-shadow:0 0 10px #00ffff, 0 0 20px #00ffff;
+    letter-spacing:2px;
+}
+
+.final-destaque{
+    font-size:30px;
+    color:#ff00ff;
+    text-shadow:0 0 15px #ff00ff, 0 0 30px #ff00ff;
+}
+
+.top3-destaque{
+    font-size:30px;
+    color:#ffd700;
+    text-shadow:0 0 15px gold, 0 0 30px gold;
+}
+
+/* CHAVEAMENTO */
+.bracket{
+    display:flex;
+    justify-content:center;
+    gap:50px;
+    margin:30px 0;
+}
+
+.round{
+    display:flex;
+    flex-direction:column;
+    gap:20px;
+}
+
+.match{
+    background:#111827;
+    border:2px solid #00ffff;
+    padding:12px;
+    border-radius:10px;
+    box-shadow:0 0 15px rgba(0,255,255,0.3);
+}
+
+input{
+    width:130px;
+    padding:5px;
+    margin:5px;
+    border-radius:6px;
+    border:none;
+    text-align:center;
+    font-weight:bold;
+}
+
+/* TOP 3 */
+.top3{
+    display:flex;
+    justify-content:center;
+    gap:30px;
+    margin-top:20px;
+}
+
+.podio{
+    background:#111827;
+    padding:15px;
+    border-radius:12px;
+    border:2px solid gold;
+    box-shadow:0 0 20px rgba(255,215,0,0.4);
+    animation:brilho 2s infinite alternate;
+}
+
+@keyframes brilho{
+    from{ box-shadow:0 0 10px gold;}
+    to{ box-shadow:0 0 30px gold;}
+}
+
+.frase{
+    margin:40px 0;
+    font-size:18px;
+    opacity:0.8;
+}
+</style>
+</head>
+
+<body>
+
+<h1>🏆 TORNEIO SHOWDOWN 🏆</h1>
+
+<div class="titulo-destaque">🔥 SEMIFINAIS 🔥</div>
+
+<div class="bracket">
+
+<div class="round">
+<div class="match">
+Foxing x João Net<br>
+<input id="s1" placeholder="Vencedor">
+</div>
+
+<div class="match">
+GTV x Rique<br>
+<input id="s2" placeholder="Vencedor">
+</div>
+
+<div class="match">
+Rika x Gaucho<br>
+<input id="s3" placeholder="Vencedor">
+</div>
+
+<div class="match">
+??? x ???<br>
+<input id="s4" placeholder="Vencedor">
+</div>
+</div>
+
+<div class="round">
+<div class="titulo-destaque final-destaque">🏆 FINAL 🏆</div>
+<div class="match">
+<input id="final1" placeholder="Finalista 1"><br>
+<input id="final2" placeholder="Finalista 2"><br>
+<input id="campeao" placeholder="CAMPEÃO">
+</div>
+</div>
+
+</div>
+
+<div class="top3-destaque">🥇 TOP 3 DO TORNEIO 🥇</div>
+
+<div class="top3">
+<div class="podio">
+🥇<br>
+<input id="p1" placeholder="1º Lugar">
+</div>
+
+<div class="podio">
+🥈<br>
+<input id="p2" placeholder="2º Lugar">
+</div>
+
+<div class="podio">
+🥉<br>
+<input id="p3" placeholder="3º Lugar">
+</div>
+</div>
+
+<div class="frase">
+🔥 Apenas os verdadeiros estrategistas chegam ao topo. 🔥
+</div>
+
+<script>
+const campos = ["s1","s2","s3","s4","final1","final2","campeao","p1","p2","p3"];
+
+campos.forEach(id=>{
+    const input = document.getElementById(id);
+    input.value = localStorage.getItem(id) || "";
+    input.addEventListener("input",()=>{
+        localStorage.setItem(id,input.value);
+    });
+});
+</script>
+
+</body>
+</html>
